@@ -1,0 +1,41 @@
+import express from "express";
+import cors from "cors";
+import cookieParser from "cookie-parser";
+import directoryRoutes from "./routes/directoryRoutes.js";
+import fileRoutes from "./routes/fileRoutes.js";
+import userRoutes from "./routes/userRoutes.js";
+import authRoutes from "./routes/authRoutes.js";
+import checkAuth from "./middlewares/authMiddleware.js";
+import { connectDB } from "./config/db.js";
+import helmet from "helmet";
+
+const mySecretKey = process.env.SESSION_SECRET;
+
+await connectDB();
+
+const app = express();
+app.use(helmet());
+
+app.use(cookieParser(mySecretKey));
+app.use(express.json());
+app.use(
+  cors({
+    origin: process.env.FRONTEND_URL || "http://localhost:5173",
+    credentials: true,
+  })
+);
+
+app.use("/directory", checkAuth, directoryRoutes);
+app.use("/file", checkAuth, fileRoutes);
+app.use("/", userRoutes);
+app.use("/auth", authRoutes);
+
+app.use((err, req, res, next) => {
+  console.log(err);
+  // res.status(err.status || 500).json({ error: "Something went wrong!" });
+  res.json(err);
+});
+
+app.listen(process.env.PORT || 4000, () => {
+  console.log(`Server Started`);
+});

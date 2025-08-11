@@ -1,0 +1,13 @@
+Alter user 'root'@'localhost' identified by '12345';
+
+https://joinindianarmy.nic.in/WebControls/BRAVO/JOC_OR_Registration.aspx
+
+AWS = VV;#5P2W%yP4~x=
+
+ssh -i "shubham-mongo.pem" ubuntu@ec2-13-51-178-19.eu-north-1.compute.amazonaws.com
+
+
+
+
+
+My project is a ecomerce website where all the items are comming from backend,we can add item in our wishlist and there is no other big functionality so I want you to create a .md file which has following things  1 Font: Times New Roman 2 Line Spacing: Double 3 Page size: A4 4 attached Front Page, Brief of the project, Certificate of Internal Guide, Acknowledgement, Table of Content for maintaining the uniformity.  5 The project documentation should be above 60 pages (excluding coding). Appropriate project report documentation should contain analysis, design, coding, use of testing techniques/strategies, etc., in respect of the project. The project documentation should be in respect of your project only. The project documentation should include the topics given below. Each and every component shown below carries certain weightage in the project report evaluation. System Analysis,System Design,Testing ,Implementation,System Security measures (Implementation of security for the project developed)
